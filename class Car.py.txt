@@ -1,0 +1,43 @@
+class Car:
+    def __init__(self, model, speed, acceleration, handling):
+        self.model = model
+        self.speed = speed
+        self.acceleration = acceleration
+        self.handling = handling
+        self.upgrades = {'engine': False, 'tires': False, 'suspension': False}
+
+    def apply_upgrade(self, part):
+        if part == 'engine':
+            if not self.upgrades['engine']:
+                self.speed += 20
+                self.acceleration += 15
+                self.upgrades['engine'] = True
+                print(f"Engine upgraded! Speed: {self.speed}, Acceleration: {self.acceleration}")
+            else:
+                print("Engine already upgraded.")
+        elif part == 'tires':
+            if not self.upgrades['tires']:
+                self.handling += 10
+                self.speed += 10
+                self.upgrades['tires'] = True
+                print(f"Tires upgraded! Handling: {self.handling}, Speed: {self.speed}")
+            else:
+                print("Tires already upgraded.")
+        elif part == 'suspension':
+            if not self.upgrades['suspension']:
+                self.handling += 15
+                self.acceleration += 10
+                self.upgrades['suspension'] = True
+                print(f"Suspension upgraded! Handling: {self.handling}, Acceleration: {self.acceleration}")
+            else:
+                print("Suspension already upgraded.")
+        else:
+            print("Invalid upgrade part.")
+
+    def car_stats(self):
+        print(f"Car Model: {self.model}")
+        print(f"Speed: {self.speed}")
+        print(f"Acceleration: {self.acceleration}")
+        print(f"Handling: {self.handling}")
+        print("Upgrades applied:", [part for part, upgraded in self.upgrades.items() if upgraded])
+
